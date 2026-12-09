@@ -1,0 +1,26 @@
+# Stack, queue, linked list, BST and graph:   :anim demo_structures.py
+s = A.Scene(text=' ', name='ds.txt', size=(1280, 720), fps=30, font_size=28, tail=1.0)
+s.title('Data structures', 1.4)
+st = s.stack(220, 600, capacity=5)
+st.appear()
+for v in (4, 9, 2):
+    st.push(v)
+st.peek()
+st.pop()
+q = s.queue(760, 120, capacity=5)
+q.appear()
+for v in 'abc':
+    q.enqueue(v)
+q.dequeue()
+ll = s.linked_list([3, 7, 9], 760, 300)
+ll.appear()
+p = ll.pointer('cur', 0)
+p.move_to(ll.node_x(2), dur=0.8)
+ll.insert(1, 5)
+ll.remove(0)
+t = s.bst(region=(470, 400, 1250, 640))
+for v in (8, 3, 10, 1, 6):
+    t.insert(v)
+t.find(6)
+t.traverse('inorder', step=0.3)
+s.wait(0.5)

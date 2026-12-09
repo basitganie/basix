@@ -1,0 +1,6 @@
+anaw io;
+
+kar main()->adad{
+    io.println("Hello, World!");
+    chu 0;
+}

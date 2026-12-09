@@ -1,0 +1,5 @@
+s = A.Scene(text='a = 1\nb = 2\nc = a + b\nprint(c)\n', name='ch.py', size=(960, 540), line_numbers=True)
+s.chapter('Setup');  s.type(lines=(1, 2)); s.wait(1)
+s.chapter('Adding'); s.type(lines=3);      s.highlight(lines=3, hold=1); s.wait(1)
+s.chapter('Output'); s.type(lines=4);      s.wait(1)
+s.play()

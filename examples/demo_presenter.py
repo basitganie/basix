@@ -1,0 +1,5 @@
+s = A.Scene(name='demo.py', text='a = 1\nb = 2\nprint(a + b)\n', size=(960, 540))
+s.type(lines=1); s.pause()
+s.type(lines=2); s.pause()
+s.type(lines=3)
+s.play()

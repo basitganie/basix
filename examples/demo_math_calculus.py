@@ -1,0 +1,11 @@
+# Calculus: derivative as a limit, limits, Riemann sums -> integral, area between curves.
+s = A.Scene(text='', name='calculus.py', size=(1280, 720), line_numbers=False)
+s.chapter('The derivative')
+s.derivative('x^2', x0=1, x_range=(-2, 3, 1), y_range=(-1, 6, 1))
+s.chapter('Limits', clear=True)
+s.limit('(x^2 - 1)/(x - 1)', a=1)
+s.chapter('The integral', clear=True)
+s.integral('x^2', 0, 3)
+s.chapter('Area between curves', clear=True)
+s.area_between('x^2', 'x^3+1')
+s.play()

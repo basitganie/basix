@@ -1,0 +1,12 @@
+# Linear algebra: vectors, span, projection, matrix transformations (det, eigenvectors).
+s = A.Scene(text='', name='linear.py', size=(1280, 720), line_numbers=False)
+s.chapter('Adding vectors')
+s.vector_add((3, 1), (1, 2))
+s.chapter('Span', clear=True)
+s.span((-1, 1), (0.5, -1))
+s.chapter('Projection', clear=True)
+s.projection((-3, 2), (4, -1))
+s.chapter('A matrix moves the plane', clear=True)
+s.transform(((0.5450, -0.1569 ), (1.4384,  0.9885)), unit=100)
+s.transform(((2, 3), (1, 4)), eigen=True)
+s.play()

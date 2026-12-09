@@ -1,0 +1,152 @@
+1
+00:00:00,500 --> 00:00:03,500
+Why is this function so slow?
+
+2
+00:00:04,000 --> 00:00:07,500
+Let's look at recursion, the call stack, and memoization.
+
+3
+00:00:08,000 --> 00:00:11,000
+We start by defining a standard recursive Fibonacci function.
+
+4
+00:00:11,200 --> 00:00:14,800
+If n is less than 2, we return n. This is our base case, where the recursion stops.
+
+5
+00:00:15,000 --> 00:00:18,000
+Otherwise, we return fib of n minus 1, plus fib of n minus 2.
+
+6
+00:00:18,200 --> 00:00:21,800
+First, it makes recursive call number one: fib of n minus 1.
+
+7
+00:00:22,000 --> 00:00:25,800
+And then call number two: fib of n minus 2.
+
+8
+00:00:26,000 --> 00:00:30,800
+Notice how a single function call turns into two calls. Let's watch what happens with fib of 4.
+
+9
+00:00:32,000 --> 00:00:37,500
+Calling fib of 4 branches into fib of 3, which calls fib of 2.
+
+10
+00:00:37,800 --> 00:00:41,800
+That branches into fib of 1 and fib of 0, which hit the base case, and then fib of 3 calls fib of 1.
+
+11
+00:00:42,000 --> 00:00:44,800
+Next, fib of 4 still has to compute its right branch: fib of 2, which splits into 1 and 0.
+
+12
+00:00:45,000 --> 00:00:48,500
+As you can see, this recursion tree grows very fast.
+
+13
+00:00:49,000 --> 00:00:51,800
+Let's look behind the scenes at the call stack.
+
+14
+00:00:52,000 --> 00:00:56,800
+Each function call is pushed onto the stack, and removed only when it returns. First, fib of 4 calls fib of 3.
+
+15
+00:00:57,500 --> 00:01:00,800
+Which then pushes fib of 2 onto the top of the stack.
+
+16
+00:01:01,000 --> 00:01:03,800
+Which in turn calls fib of 1.
+
+17
+00:01:04,000 --> 00:01:07,500
+Fib of 1 hits the base case, returns 1, and is popped off the stack.
+
+18
+00:01:08,000 --> 00:01:13,500
+Look closely at the tree: fib of 2 is computed twice. We are doing the exact same work over and over.
+
+19
+00:01:14,000 --> 00:01:19,500
+As n grows, the number of calls explodes exponentially. Fib of 40 takes over 331 million calls!
+
+20
+00:01:20,000 --> 00:01:22,800
+The fix is simple: remember the answers we've already calculated.
+
+21
+00:01:23,500 --> 00:01:29,500
+We create a dictionary called memo to act like a notebook, where the key is n, and the value is fib of n.
+
+22
+00:01:30,000 --> 00:01:33,500
+Now let's write fast_fib. First, we check if n is already in memo.
+
+23
+00:01:33,800 --> 00:01:38,000
+If it's already known, we return it immediately and skip all the redundant work.
+
+24
+00:01:38,500 --> 00:01:41,800
+Next, we keep the same base case: if n is less than 2, return n.
+
+25
+00:01:42,000 --> 00:01:48,500
+Then we make the same two recursive calls for n minus 1 and n minus 2.
+
+26
+00:01:49,000 --> 00:01:56,800
+But before returning the result, we save a plus b inside memo at key n.
+
+27
+00:01:58,000 --> 00:02:00,800
+Let's trace fast_fib of 5. Initially, the memo table is empty.
+
+28
+00:02:01,000 --> 00:02:04,500
+Once fast_fib of 2 finishes, we save 2 maps to 1 in our table.
+
+29
+00:02:04,800 --> 00:02:07,500
+When fast_fib of 3 finishes, we save 3 maps to 2.
+
+30
+00:02:07,800 --> 00:02:10,800
+Now, when fast_fib of 2 is needed again, it's a cache hit! Zero extra work.
+
+31
+00:02:11,000 --> 00:02:14,000
+Fast fib of 4 finishes and saves 3 in the table.
+
+32
+00:02:14,500 --> 00:02:17,500
+When fast_fib of 3 is called again, another instant hit!
+
+33
+00:02:17,800 --> 00:02:22,500
+Finally, fast_fib of 5 finishes and saves 5.
+
+34
+00:02:23,000 --> 00:02:30,000
+We just turned exponential time into linear time. For n equals 30, calls drop from 2.6 million down to just 59.
+
+35
+00:02:31,000 --> 00:02:34,000
+Let's println both functions for n equals 10 and run the script.
+
+36
+00:02:34,200 --> 00:02:40,000
+Both output 55, with the memoized version running exponentially faster.
+
+37
+00:02:42,000 --> 00:02:45,500
+Recursion plus memoization equals dynamic programming.
+
+38
+00:02:46,000 --> 00:02:48,500
+Made with Basix.
+

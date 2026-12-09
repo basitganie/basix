@@ -1,0 +1,5 @@
+s = A.Scene(text="# formula to code\n", visible=False)
+s.chapter("summation")
+s.sum_loop('i**2', 1, 5)
+s.chapter("product sum")
+s.sum_loop('2*i', 1, 5, product=True)

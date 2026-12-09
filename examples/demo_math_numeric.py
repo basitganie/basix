@@ -1,0 +1,10 @@
+# numerical methods: bisection, Newton, gradient descent, Euler's method
+s = A.Scene(text="# numerical methods\n", visible=False)
+s.chapter('Bisection')
+s.bisection('x^3 - x - 2', 1, 2, steps=7)
+s.chapter('Newton')
+s.newton('x^2 + 2*sin(2*x-5)', 2, x_range=(-2, 5), steps=5)
+s.chapter('Gradient descent')
+s.gradient_descent('x^2 + 2*sin(2*x)', 3, lr=0.1, steps=10)
+s.chapter('Euler')
+s.euler_ode('y', 0, 1, h=0.5, steps=4)
